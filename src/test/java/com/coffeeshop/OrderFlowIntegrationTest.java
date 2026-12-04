@@ -2,6 +2,7 @@ package com.coffeeshop;
 
 import com.coffeeshop.domain.MenuItem;
 import com.coffeeshop.repository.MenuItemRepository;
+import com.coffeeshop.repository.OrderRepository;
 import com.coffeeshop.web.dto.CreateOrderRequest;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -39,6 +40,9 @@ class OrderFlowIntegrationTest {
     @Autowired
     private MenuItemRepository menuItemRepository;
 
+    @Autowired
+    private OrderRepository orderRepository;
+
     private static final String TWO_CAPP_ONE_CROISSANT =
             "{\"customerName\":\"Alex\",\"items\":["
                     + "{\"itemId\":\"cappuccino\",\"quantity\":2},"
@@ -70,6 +74,7 @@ class OrderFlowIntegrationTest {
 
     @Test
     void invalidQuantity_returns4xx_andNoOrder() throws Exception {
+        long ordersBefore = orderRepository.count();
         String bad = "{\"customerName\":\"Alex\",\"items\":[{\"itemId\":\"cappuccino\",\"quantity\":0}]}";
         mockMvc.perform(post("/api/v1/orders")
                         .header("Idempotency-Key", "key-invalid-qty")
@@ -77,6 +82,8 @@ class OrderFlowIntegrationTest {
                         .content(bad))
                 .andExpect(status().is4xxClientError())
                 .andExpect(jsonPath("$.code").isNotEmpty());
+        org.junit.jupiter.api.Assertions.assertEquals(ordersBefore, orderRepository.count(),
+                "an invalid quantity must not persist a new order");
     }
 
     @Test
@@ -187,6 +194,32 @@ class OrderFlowIntegrationTest {
                         .content("{\"outcome\":\"APPROVE\"}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("INSUFFICIENT_STOCK"));
+    }
+
+    @Test
+    void ownerQueue_returnsPaidOrdersSortedByPaidAtAsc() throws Exception {
+        // Create and pay two orders in a specific sequence. The first paid
+        // order must appear before the second in the owner queue.
+        String firstOrderId = createOrder("key-owner-sort-1");
+        mockMvc.perform(post("/api/v1/orders/{id}/payments/mock", firstOrderId)
+                        .header("Idempotency-Key", "key-owner-sort-pay-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"outcome\":\"APPROVE\"}"))
+                .andExpect(status().isOk());
+
+        String secondOrderId = createOrder("key-owner-sort-2");
+        mockMvc.perform(post("/api/v1/orders/{id}/payments/mock", secondOrderId)
+                        .header("Idempotency-Key", "key-owner-sort-pay-2")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"outcome\":\"APPROVE\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/owner/orders")
+                        .header("Authorization", "Basic " + java.util.Base64.getEncoder()
+                                .encodeToString("owner:change-me".getBytes())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.orders[0].id").value(firstOrderId))
+                .andExpect(jsonPath("$.orders[1].id").value(secondOrderId));
     }
 
     @Test
