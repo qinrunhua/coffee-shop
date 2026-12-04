@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: coffee-shop
+  datasource:
+    url: jdbc:h2:file:./data/coffeeshop;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+app:
+  owner:
+    # Demo-only credentials for local testing. Real deployments must use a hashed
+    # secret from the environment and TLS. NEVER log these.
+    username: owner
+    password: change-me
