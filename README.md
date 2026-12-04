@@ -6,6 +6,18 @@ the senior backend assignment: server-authoritative pricing, a 1+1 combo offer,
 atomic inventory deduction, idempotent order/payment, and an owner-only paid
 queue.
 
+## Deliverables
+
+| Artifact | Location |
+|---|---|
+| Source code | `src/main/java` |
+| OpenAPI contract used | `src/main/resources/static/openapi.yaml` |
+| Database schema (DDL + seed) | `src/main/resources/schema.sql` |
+| Design note | `DESIGN.md` |
+| AI-assisted development disclosure | `AI_DISCLOSURE.md` |
+| Tests | `src/test/java` |
+| Setup / run instructions | this README + `run.bat` + `docker-compose.yml` |
+
 ## Scope
 
 This slice intentionally delivers only the required API surface. It does **not**
