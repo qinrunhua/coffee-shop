@@ -14,8 +14,7 @@ This project was developed with the assistance of an AI coding assistant
   OpenAPI contract and business rules.
 - Writing and debugging the automated tests (`OrderFlowIntegrationTest`,
   `ConcurrencyRaceTest`).
-- Producing documentation (README, this note, the design note, the async-payment
-  architecture discussion).
+- Producing documentation (README, this note, and the design note).
 
 ## Third-party libraries
 
