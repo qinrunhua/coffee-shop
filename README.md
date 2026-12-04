@@ -26,16 +26,15 @@ payment gateways, tax, multi-store, event bus, or microservices.
 
 ## Run it
 
-### Docker (preferred) — MySQL + app
+### Docker (preferred)
 
 ```bash
 docker compose up --build
 ```
 
-Spins up a **MySQL 8** database and the app together. The service listens on
-`http://localhost:8080`; health check hits `GET /api/v1/menu`.
+The service listens on `http://localhost:8080`. Health check hits `GET /api/v1/menu`.
 
-### Local dev — embedded H2 (no database install needed)
+### Maven (alternative single command)
 
 ```bash
 mvn spring-boot:run
@@ -44,17 +43,6 @@ mvn spring-boot:run
 Requires JDK 17. Uses a file-backed H2 database (`./data/coffeeshop`) so data
 survives restarts; `ddl-auto: create` drops/recreates schema each start, and
 `SeedData` re-inserts the reference catalogue.
-
-### Production — MySQL profile (standalone)
-
-With a MySQL instance already running (e.g. `localhost:3306/coffeeshop`):
-
-```bash
-SPRING_PROFILES_ACTIVE=mysql MYSQL_URL=jdbc:mysql://localhost:3306/coffeeshop MYSQL_USER=coffee MYSQL_PASSWORD=coffee mvn spring-boot:run
-```
-
-The `mysql` profile uses `ddl-auto: update` (no destructive schema reset) and
-reads `MYSQL_URL` / `MYSQL_USER` / `MYSQL_PASSWORD` from the environment.
 
 ### Windows one-click script
 

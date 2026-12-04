@@ -54,22 +54,15 @@ single pass is correct.
 
 ## 3. Persistence
 
-- **Store**: Spring Data JPA over an embedded, transactional database. Three
-  runtime targets are supported and interchangeable via Spring profiles:
-  - **Local dev / CI**: embedded **H2** (file-backed at `./data/coffeeshop`,
-    PostgreSQL-compatible mode).
-  - **Test**: in-memory H2 (`jdbc:h2:mem:`), isolated per run.
-  - **Production**: **MySQL 8** (activated with `--spring.profiles.active=mysql`,
-    `ddl-auto: update`), reading `MYSQL_URL` / `MYSQL_USER` / `MYSQL_PASSWORD`
-    from the environment. See `application-mysql.yml`.
+- **Store**: Spring Data JPA over an embedded, transactional **H2** database
+  (file-backed at `./data/coffeeshop`, `MODE=PostgreSQL`-compatible).
 - **Schema**: six tables — `category`, `menu_item`, `combo_offer`, `orders`,
-  `order_line`, `idempotency_record`. The MySQL reference DDL is in
-  `src/main/resources/schema.sql`; on H2 the same entities are created
-  automatically by Hibernate (`ddl-auto: create`).
-- **Schema strategy**: local H2 demo uses `ddl-auto: create` (drops/recreates on
-  startup; `SeedData` re-inserts the catalogue). Production MySQL uses
-  `ddl-auto: update` so restarts never wipe data. A production build would
-  switch to a real migration tool (Flyway/Liquibase) instead of `update`.
+  `order_line`, `idempotency_record`. The equivalent DDL is in
+  `src/main/resources/schema.sql`.
+- **Schema strategy**: `ddl-auto: create` drops/recreates schema on startup and
+  `SeedData` re-inserts the reference catalogue. This is a deliberate local-demo
+  shortcut (flagged in README); a production build would switch to a real
+  migration tool (Flyway/Liquibase) and PostgreSQL.
 - **Concurrency**: the inventory deduction is a **conditional UPDATE** —
 
   ```sql

@@ -1,14 +1,8 @@
 -- ============================================================
---  Coffee Shop — Database Schema (MySQL target)
---  This DDL is the MySQL equivalent of what Hibernate generates
---  from the JPA entities, and is the reference for the production
---  MySQL profile. Provided as the "database schema / migrations or
---  equivalent" deliverable.
---
---  Booleans are TINYINT(1) (MySQL has no BOOLEAN type). When the app
---  runs against the embedded H2 demo/CI database, Hibernate maps the
---  same `boolean` fields to H2 BOOLEAN automatically via its dialect,
---  so this MySQL-specific DDL is not executed in that case.
+--  Coffee Shop — Database Schema (H2, PostgreSQL-compatible mode)
+--  This is the equivalent DDL of what Hibernate `ddl-auto: create`
+--  generates from the JPA entities at startup. It is provided as
+--  the "database schema / migrations or equivalent" deliverable.
 --
 --  Notes:
 --   * All money columns are INTEGER minor units (cents) — no floats.
@@ -40,7 +34,7 @@ CREATE TABLE menu_item (
     price_minor     BIGINT       NOT NULL,      -- integer cents
     currency        VARCHAR(3)   NOT NULL,
     available_stock INTEGER      NOT NULL,
-    available       TINYINT(1)   NOT NULL,      -- boolean
+    available       BOOLEAN      NOT NULL,
     CONSTRAINT uk_menu_item_id UNIQUE (item_id)
 );
 
@@ -54,7 +48,7 @@ CREATE TABLE combo_offer (
     first_item_id     VARCHAR(255),
     second_item_id    VARCHAR(255),
     bundle_price_minor BIGINT       NOT NULL,
-    active            TINYINT(1)    NOT NULL,   -- boolean
+    active            BOOLEAN      NOT NULL,
     CONSTRAINT uk_combo_offer_id UNIQUE (id)
 );
 
@@ -116,9 +110,9 @@ INSERT INTO category (id, name) VALUES
     ('bakery',    'Bakery');
 
 INSERT INTO menu_item (item_id, category_id, name, price_minor, currency, available_stock, available) VALUES
-    ('cappuccino', 'beverages', 'Cappuccino', 450, 'USD', 10, 1),
-    ('croissant',  'bakery',    'Croissant',  350, 'USD', 8,  1),
-    ('cookie',     'bakery',    'Cookie',     250, 'USD', 12, 1);
+    ('cappuccino', 'beverages', 'Cappuccino', 450, 'USD', 10, TRUE),
+    ('croissant',  'bakery',    'Croissant',  350, 'USD', 8,  TRUE),
+    ('cookie',     'bakery',    'Cookie',     250, 'USD', 12, TRUE);
 
 INSERT INTO combo_offer (id, name, first_item_id, second_item_id, bundle_price_minor, active) VALUES
-    ('coffee-pastry', 'Coffee and pastry', 'cappuccino', 'croissant', 700, 1);
+    ('coffee-pastry', 'Coffee and pastry', 'cappuccino', 'croissant', 700, TRUE);
