@@ -110,7 +110,7 @@ paths:
         - name: status
           in: query
           required: false
-          description: Currently only PAID is supported in this assessment slice
+          description: Currently only PAID is supported in this slice
           schema:
             type: string
             enum: [PAID]

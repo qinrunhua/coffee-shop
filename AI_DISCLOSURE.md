@@ -1,7 +1,7 @@
 # AI-Assisted Development Disclosure
 
-Per the shared specification's submission requirements, this document discloses
-the use of third-party and AI-assisted development in this project.
+Per the shared specification's requirements, this document discloses the use of
+third-party and AI-assisted development in this project.
 
 ## AI assistance used
 
@@ -29,7 +29,7 @@ Standard open-source stack, all via Maven Central:
 | (build) Maven 3.9.x | Build |
 
 No third-party AI *services* or proprietary code were incorporated. All business
-logic was written against the assignment's own rules and verified locally.
+logic was written against the project's own rules and verified locally.
 
 ## Accountability
 

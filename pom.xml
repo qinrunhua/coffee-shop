@@ -15,7 +15,7 @@
     <artifactId>coffee-shop</artifactId>
     <version>1.0.0</version>
     <name>coffee-shop</name>
-    <description>Order and Checkout API vertical slice — senior backend assignment</description>
+    <description>Order and Checkout API vertical slice</description>
 
     <properties>
         <java.version>17</java.version>

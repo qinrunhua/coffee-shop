@@ -1,8 +1,9 @@
 # Design Note — Order & Checkout API
 
-This is the short design note required by the assignment. It explains the four
-design decisions the reviewer is most likely to probe: **transaction boundary**,
-**price snapshot**, **persistence**, and **idempotency-key lifecycle**.
+This is the short design note required by the project specification. It explains
+the four design decisions most relevant to this implementation: **transaction
+boundary**, **price snapshot**, **persistence**, and **idempotency-key
+lifecycle**.
 
 ---
 

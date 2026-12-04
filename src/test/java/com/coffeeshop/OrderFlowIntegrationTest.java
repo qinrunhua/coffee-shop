@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 /**
  * End-to-end integration tests for the Order &amp; Checkout slice, covering the
- * eight minimum verification cases from the assignment.
+ * eight minimum verification cases from the specification.
  */
 @SpringBootTest
 @AutoConfigureMockMvc

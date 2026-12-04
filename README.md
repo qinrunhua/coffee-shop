@@ -2,7 +2,7 @@
 
 A production-minded backend vertical slice for a single coffee shop, built with
 **Java 17 + Spring Boot 3**. It implements the "Order and Checkout" slice from
-the senior backend assignment: server-authoritative pricing, a 1+1 combo offer,
+the project specification: server-authoritative pricing, a 1+1 combo offer,
 atomic inventory deduction, idempotent order/payment, and an owner-only paid
 queue.
 
@@ -148,5 +148,5 @@ stock landing on zero (never negative).
   local-demo shortcuts, flagged as such above.
 - Order numbers use an in-memory sequential counter (`C-1001...`); a multi-node
   deployment needs a DB sequence or snowflake id.
-- Payment is deterministic/simulated per the assessment; no real gateway or
+- Payment is deterministic/simulated per the specification; no real gateway or
   asynchronous provider callbacks are wired in.
