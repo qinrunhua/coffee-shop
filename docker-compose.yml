@@ -1,16 +1,35 @@
 services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: coffeeshop
+      MYSQL_USER: coffee
+      MYSQL_PASSWORD: coffee
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   app:
     build: .
     ports:
       - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      SPRING_DATASOURCE_URL: jdbc:h2:file:/data/coffeeshop;DB_CLOSE_ON_EXIT=FALSE
-      SPRING_DATASOURCE_USERNAME: sa
-      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_PROFILES_ACTIVE: mysql
+      MYSQL_URL: jdbc:mysql://db:3306/coffeeshop?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      MYSQL_USER: coffee
+      MYSQL_PASSWORD: coffee
       APP_OWNER_USERNAME: owner
       APP_OWNER_PASSWORD: change-me
-    volumes:
-      - coffee-data:/data
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/v1/menu"]
       interval: 5s
@@ -18,4 +37,4 @@ services:
       retries: 20
 
 volumes:
-  coffee-data:
+  mysql-data:
