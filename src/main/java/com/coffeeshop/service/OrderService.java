@@ -54,6 +54,7 @@ public class OrderService {
      */
     @Transactional
     public Order createOrder(CreateOrderRequest request, String idempotencyKey) {
+        validateIdempotencyKey(idempotencyKey);
         String payloadHash = sha256(canonical(request));
 
         var existing = idempotencyRecordRepository.findByKey(idempotencyKey);
@@ -106,6 +107,7 @@ public class OrderService {
 
     @Transactional
     public Order simulatePayment(UUID orderId, MockPaymentRequest request, String idempotencyKey) {
+        validateIdempotencyKey(idempotencyKey);
         Order order = orderRepository.findById(orderId)
                 .orElseThrow(() -> ApiException.notFound(ErrorCodes.ORDER_NOT_FOUND, "Order not found"));
 
@@ -167,6 +169,19 @@ public class OrderService {
             return HexFormat.of().formatHex(hash);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-256 not available", e);
+        }
+    }
+
+    /**
+     * Enforce the contract's {@code Idempotency-Key} length bounds (8-128 chars).
+     * The OpenAPI spec declares these bounds; the controller only binds the
+     * header, so the service owns the actual validation.
+     */
+    private static void validateIdempotencyKey(String key) {
+        if (key == null || key.length() < 8 || key.length() > 128) {
+            throw ApiException.unprocessable(
+                    ErrorCodes.INVALID_REQUEST,
+                    "Idempotency-Key must be between 8 and 128 characters.");
         }
     }
 

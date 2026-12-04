@@ -13,6 +13,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  sql:
+    init:
+      # schema.sql is a documentation deliverable (the DDL equivalent of the JPA
+      # entities), NOT executed at startup — Hibernate ddl-auto owns schema creation.
+      mode: never
   h2:
     console:
       enabled: true

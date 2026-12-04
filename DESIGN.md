@@ -101,7 +101,9 @@ payment retries are harmless even with *different* keys.
 
 | Condition | HTTP | Code |
 |---|---|---|
-| Validation failure (bad name/quantity) | 400 | `VALIDATION_FAILED` |
+| Malformed request body (unparseable JSON) | 400 | `INVALID_REQUEST` |
+| Validation failure (bad name/quantity) | 422 | `INVALID_REQUEST` |
+| Idempotency-Key outside 8–128 chars | 422 | `INVALID_REQUEST` |
 | Unknown / unavailable item | 422 | `ITEM_NOT_FOUND` |
 | Order not found | 404 | `ORDER_NOT_FOUND` |
 | Insufficient stock | 409 | `INSUFFICIENT_STOCK` |
